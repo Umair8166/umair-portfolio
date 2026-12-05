@@ -1,0 +1,181 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile.js';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  featuredProjects?: Array<{
+    title: string;
+    description: string;
+    external?: string;
+    tech?: string[];
+  }>;
+}
+
+const {
+  title,
+  description = profile.seoDescription,
+  canonicalPath = '/',
+  featuredProjects = [],
+} = Astro.props;
+
+const fullTitle = title ? `${title} | ${profile.name}` : profile.seoTitle;
+const canonicalUrl = new URL(canonicalPath, profile.siteUrl).toString();
+const ogImageUrl = new URL('/og.png', profile.siteUrl).toString();
+const avatarUrl = new URL('/avatar.webp', profile.siteUrl).toString();
+
+const structuredGraph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${profile.siteUrl}/#website`,
+      url: profile.siteUrl,
+      name: `${profile.name} — Portfolio`,
+      description: profile.seoDescription,
+      inLanguage: 'en-US',
+      author: { '@id': `${profile.siteUrl}/#person` },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${canonicalUrl}#profilepage`,
+      url: canonicalUrl,
+      name: fullTitle,
+      description,
+      isPartOf: { '@id': `${profile.siteUrl}/#website` },
+      mainEntity: { '@id': `${profile.siteUrl}/#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${profile.siteUrl}/#person`,
+      name: profile.name,
+      url: profile.siteUrl,
+      image: avatarUrl,
+      email: `mailto:${profile.email}`,
+      telephone: profile.phone,
+      jobTitle: 'Full-Stack Software Engineer',
+      description: profile.bio,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Lahore',
+        addressRegion: 'Punjab',
+        addressCountry: 'PK',
+      },
+      worksFor: {
+        '@type': 'Organization',
+        name: 'Smart Techlodge',
+        url: 'https://smarttechlodge.com/',
+      },
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: profile.education.institution,
+      },
+      knowsAbout: profile.keywords,
+      sameAs: profile.socials.map((s) => s.url),
+    },
+    ...(featuredProjects.length > 0
+      ? [
+          {
+            '@type': 'ItemList',
+            '@id': `${profile.siteUrl}/#featured-systems`,
+            name: 'Flagship Software Systems Engineered by Umair Younas',
+            itemListElement: featuredProjects.map((proj, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              item: {
+                '@type': 'SoftwareApplication',
+                name: proj.title,
+                description: proj.description,
+                applicationCategory: 'BusinessApplication',
+                operatingSystem: 'Web, Desktop, Cross-Platform',
+                ...(proj.external ? { url: proj.external } : {}),
+                creator: { '@id': `${profile.siteUrl}/#person` },
+                keywords: (proj.tech || []).join(', '),
+              },
+            })),
+          },
+        ]
+      : []),
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09090B" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="text/plain" title="LLMs Profile Summary" href="/llms.txt" />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={profile.keywords.join(', ')} />
+    <meta name="author" content={profile.name} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content={profile.twitterUsername} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Google Site Verification -->
+    <meta name="google-site-verification" content="DCl7VAf9tcz6eD9gb67NfkNnJ1PKRNcg8qQiwpbx9Lk" />
+
+    <!-- Fonts: Space Grotesk + Inter + JetBrains Mono (Non-Render-Blocking) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+
+    <!-- Linked JSON-LD Knowledge Graph for SEO & AIEO -->
+    <script type="application/ld+json" set:html={JSON.stringify(structuredGraph)} />
+
+    <!-- Zero-FOUC Theme Initialization (Defaults to Obsidian Dark) -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('uy-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#F7F7F5' : '#09090B');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+
+  <body class="bg-canvas text-ink selection:bg-amberAccent selection:text-[#09090B]">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <slot />
+  </body>
+</html>

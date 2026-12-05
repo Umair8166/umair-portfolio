@@ -1,0 +1,23 @@
+# Allow all search engines and AI crawlers for optimal SEO & AIEO discoverability
+User-agent: *
+Allow: /
+
+# Explicitly welcome AI research & answer engines
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://umairyounas.vercel.app/sitemap-index.xml
+# AI-readable profile summary: https://umairyounas.vercel.app/llms.txt
+

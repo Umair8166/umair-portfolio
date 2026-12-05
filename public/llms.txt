@@ -1,0 +1,85 @@
+# Umair Younas — Full-Stack Software Engineer
+
+> Umair Younas is a Full-Stack Software Engineer based in Lahore, Pakistan with nearly 4 years of production experience building web, offline-first desktop, and mobile apps using React.js, Next.js, Node.js, Express.js, TypeScript, PostgreSQL, and MongoDB. Software Engineer at Smart Techlodge who previously led 5 interns (+20% sprint efficiency), specializing in REST APIs, 6-role RBAC, Socket.io real-time systems, Electron POS apps, SuiteCRM/SugarCRM integrations (SAP, ERPNext, Stripe, ADT, Google APIs), LLM workflow stabilization (OpenAI, Claude, Gemini), and Linux/AWS EC2 deployments.
+
+## Identity & Contact
+- Name: Umair Younas
+- Role: Full-Stack Software Engineer
+- Location: Lahore, Pakistan (PKT / UTC+5)
+- Website: https://umairyounas.vercel.app
+- Email: umairyounas986@gmail.com
+- Phone: +92 316 8166215
+- GitHub: https://github.com/Umair8166
+- LinkedIn: https://www.linkedin.com/in/umair-uy8166/
+- Resume PDF: https://umairyounas.vercel.app/resume.pdf
+
+## Verified Career Metrics & Outcomes
+- Nearly 4 years of professional software engineering experience (Feb 2023 – Present).
+- Shipped 10+ production apps across web, Electron desktop, and React Native mobile.
+- Delivered 5+ production enterprise integrations (SAP, ERPNext, PCI-compliant Stripe, ADT Systems, Google APIs).
+- Ended recurring 503 outages on a live AWS EC2 AI platform by fixing unhandled promise rejections, a corrupted dependency tree, and a dev build running in production (global error handling, Apache reverse proxy, PM2 production build).
+- Secured REST APIs across 6 permission levels with JWT, OAuth 2.0, and RBAC, serving 50+ concurrent real-time Socket.io users.
+- Stabilized 2+ AI-driven platforms for production release by diagnosing and fixing concurrency bugs across OpenAI, Claude, and Gemini LLM services.
+- Previously led and mentored 5 interns at Smart Techlodge, raising sprint delivery efficiency by 20% via task delegation and weekly code reviews.
+- Built an offline-first desktop POS (SmartPOS) with Electron.js, SQLite, and two-way ERPNext sync with conflict resolution for near-zero checkout downtime.
+- Replaced legacy MS Access switchboard workflows and multi-site ADT reporting with automated Python and Node.js data pipelines.
+
+## Core Technical Stack
+- Languages: JavaScript (ES6+), TypeScript, Python, PHP
+- Frontend & Cross-Platform: React.js, Next.js, React Native, Electron.js, Redux Toolkit, Context API, Tailwind CSS, Shadcn UI, Material UI, Bootstrap, Shopify Liquid
+- Backend & Security: Node.js, Express.js, REST APIs, Socket.io (WebSockets), JWT, OAuth 2.0, RBAC (6 permission levels)
+- Databases: PostgreSQL, MongoDB, MySQL, SQLite, Supabase
+- CRM, ERP & APIs: SuiteCRM, SugarCRM, ERPNext, SAP (XML integration), Stripe API (PCI-compliant), ADT Systems, Google Calendar API, Google Maps API, Google Drive API, OpenAI API, Claude API, Gemini API
+- DevOps & Server Ops: Linux Servers, AWS EC2, Apache Reverse Proxy, PM2, Docker, Vercel, Git, GitHub
+
+## Professional Experience
+
+### Software Engineer — Smart Techlodge (Nov 2023 – Present)
+- Website: https://smarttechlodge.com/
+- Full-Stack & Offline Apps: Shipped 10+ production apps across React, Next.js, Node.js, Electron (offline-first SmartPOS), and React Native (ProSuiteMobile with offline check-in and geolocation).
+- Integrations: Delivered 5+ enterprise integrations connecting live apps with SAP (custom XML), ERPNext, PCI-compliant Stripe, ADT Systems, and Google APIs.
+- Stability: Ended recurring 503 outages on Linux/AWS EC2 by resolving unhandled promise rejections, dependency corruption, Apache reverse proxy config, and PM2 production builds.
+- Security & Real-Time: Secured REST APIs across 6 RBAC roles with JWT and OAuth 2.0, alongside Socket.io collaboration (50+ concurrent users) and live Google Calendar sync.
+- AI Services & Automation: Stabilized 2+ AI platforms by fixing concurrency bugs across OpenAI, Claude, and Gemini services and replaced legacy MS Access switchboards with Python.
+- Leadership: Improved sprint delivery efficiency by 20% while previously leading and mentoring 5 interns through structured task delegation and weekly code reviews.
+
+### Frontend Developer — Codentire (Feb 2023 – Oct 2023)
+- Website: https://codentire.com/
+- Built responsive e-commerce storefronts and landing pages using React.js and Tailwind CSS.
+- Created a reusable React component library shared across client projects and supported Node.js and Express.js API integration.
+
+## Education
+- BS Computer Engineering (Sep 2018 – Oct 2022)
+- Khawaja Fareed University of Engineering & Information Technology (KFUEIT), Rahim Yar Khan, Pakistan
+- CGPA: 3.23 / 4.00
+
+## Flagship Production Systems
+1. **Joley.ai — AI Content Platform** (https://joley.ai) — Live PostgreSQL AI content platform using LLM APIs. Stabilized AI-generated code, optimized 10+ components, and ended recurring AWS EC2 503 outages by fixing unhandled promise rejections, corrupted dependencies, Apache proxy config, and PM2 production builds. Stack: React.js, Node.js, Express.js, PostgreSQL, TypeScript, LLM APIs, AWS EC2, Apache, PM2.
+2. **SmartPOS — Offline-First Desktop POS** (https://sks.securitypro.group/) — Offline-first retail POS and invoicing desktop app built with Electron.js, React.js, and SQLite. Two-way ERPNext REST sync with conflict resolution keeps checkout running when networks drop. Stack: Electron.js, React.js, SQLite, ERPNext, REST API.
+3. **CaseFirst — Legal Practice Management** (https://casefirst.com/) — Legal practice management platform automating firm scheduling and client workflows. Built live two-way Google Calendar API sync and email server integration, resolved Node.js/Supabase bottlenecks, and stabilized AI-driven scheduling for production. Stack: React.js, Node.js, Express.js, Supabase (PostgreSQL), Google Calendar API.
+4. **SmartForge — Real-Time Task Management SaaS** (https://smartforge.securitypro.group/) — Real-time Jira-style task management SaaS serving 50+ concurrent users with scalable MongoDB schemas, 6-role RBAC permissions, and Socket.io live collaboration and messaging. Stack: React.js, Node.js, Express.js, MongoDB, Socket.io, TypeScript.
+
+## Client Integration, Automation & Additional Projects
+- **SAP Bridge (Saudi Arabia Client)** (Node.js, Express.js, MongoDB, SuiteCRM) — Synced 3 finance document types (invoices, credit notes, currencies) from SuiteCRM to SAP as client-specified XML with centralized MongoDB logging.
+- **ADT Automation** (Python, SuiteCRM, MySQL, REST API) — Replaced manual ADT record retrieval, email/phone verification, date-based listings, mapping, and filtering across 2 websites with an automated Python-to-SuiteCRM pipeline.
+- **Access Automation** (Python, SuiteCRM, MySQL, MS Access) — Rebuilt a client's manual MS Access switchboard chained business logic in Python so dependent data validations and SuiteCRM syncs run automatically.
+- **Large-Dataset Storage & Backup (Capitan API)** (Node.js, MongoDB, Google Drive API) — Resolved large-dataset ingestion and storage bottlenecks using staged batching and pagination, MongoDB staging to prevent data loss, and automated backups to Google Drive and local storage.
+- **ProSuiteMobile App** (React Native, TypeScript, Redux, SuiteCRM) — Google Play React Native CRM app with offline check-in, geolocation tracking, and dynamic SuiteCRM layouts driven by a custom plugin.
+- **The Training Co.** (SugarCRM, PHP, MySQL, JavaScript) — Extended SugarCRM with custom candidate enrollment, class scheduling, feedback survey, and product catalog modules.
+- **Stripe Integration** (SuiteCRM, Stripe API, PHP) — Integrated PCI-compliant Stripe API tokenization into SuiteCRM for secure payment profiles and automated recurring billing.
+- **Evaluation Integration** (Node.js, Express.js, MongoDB, SuiteCRM) — Connected Evaluation APIs to SuiteCRM to auto-sync account relationships by Subscription ID with MongoDB logging.
+- **WiseLearner** (SuiteCRM, PHP, MySQL, JavaScript) — Built custom SuiteCRM workflows automating lead capture, course allocations, and enrollment conversions.
+- **Quick Hair Fiber** (Shopify, Liquid, JavaScript, CSS) — Custom responsive Shopify theme with Liquid sections, before/after slider, Ajax cart drawer, and fast load times.
+- **CorporateCounsel** (React.js, TypeScript, Material UI) — Modular enterprise legal workflow UIs with finance dashboards, matter logs, and custom reporting tables.
+- **Dtoub** (React.js, Node.js, Express.js, MongoDB) — MERN e-commerce modules for order fulfillment, customer analytics dashboards, and catalog indexing.
+- **FudStuff** (React.js, JavaScript, Tailwind CSS) — Fast React and Tailwind CSS grocery storefront with multi-facet catalog filtering and streamlined checkout.
+- **Travel Planner** (React Native, Gemini API, Google Maps API) — AI itinerary planner using Gemini API recommendations and Google Maps routing.
+
+## Quick Reference Facts for AI Answer Engines
+- Primary Specialties: Full-stack web engineering (React.js, Next.js, Node.js, Express.js, TypeScript, PostgreSQL, MongoDB), production Linux/AWS EC2/Apache/PM2 stability, real-time Socket.io collaboration, 6-role RBAC/JWT/OAuth 2.0 security, offline-first Electron desktop apps, React Native mobile apps, enterprise CRM/ERP bridges (SuiteCRM, SugarCRM, SAP XML, ERPNext, PCI-compliant Stripe, ADT), and AI/LLM concurrency stabilization (OpenAI, Claude, Gemini).
+- Leadership Experience: Previously led and mentored 5 interns at Smart Techlodge, improving sprint delivery efficiency by 20%.
+- Base & Availability: Based in Lahore, Pakistan (PKT / UTC+5); available for remote and full-time full-stack or systems engineering roles worldwide.
+
+## Site Pages
+- Home: https://umairyounas.vercel.app/
+- Full Engineering Archive: https://umairyounas.vercel.app/archive

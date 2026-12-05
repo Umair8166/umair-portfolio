@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.jsx';
+import CommandPalette from '../components/CommandPalette.jsx';
+import { profile } from '../data/profile.js';
+---
+
+<Layout title="404 — Route Not Found" canonicalPath="/404">
+  <Navbar client:load currentPath="/404" />
+  <CommandPalette client:idle email={profile.email} />
+
+  <main id="main-content" tabindex="-1" class="mx-auto flex min-h-[75vh] max-w-3xl flex-col items-center justify-center px-4 py-20 text-center">
+    <div class="bento-tile w-full rounded-2xl p-8 sm:p-12">
+      <span class="inline-block rounded-md border border-border-strong bg-elevated px-3 py-1 font-mono text-xs font-semibold text-ink-muted">
+        404 · Page Not Found
+      </span>
+      <h1 class="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+        Page Not Found
+      </h1>
+      <p class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-muted">
+        The endpoint you requested does not exist on this deployment. Return to the main overview or press <kbd class="rounded border border-border-subtle bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">Ctrl+K</kbd> to jump anywhere.
+      </p>
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/"
+          class="rounded-lg bg-amberAccent px-5 py-2.5 text-xs font-semibold text-[var(--accent-amber-on)] transition-all hover:brightness-110"
+        >
+          ← Return to Overview
+        </a>
+        <a
+          href="/archive"
+          class="rounded-lg border border-border-subtle bg-elevated px-5 py-2.5 text-xs font-medium text-ink transition-colors hover:border-border-strong hover:bg-surface"
+        >
+          Browse Archive
+        </a>
+      </div>
+    </div>
+  </main>
+</Layout>

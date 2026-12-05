@@ -1,0 +1,12 @@
+# Project dependencies
+.cache
+node_modules
+yarn-error.log
+
+# Astro build output & generated types
+.astro/
+dist/
+
+# OS & editor files
+.DS_Store
+.vscode/

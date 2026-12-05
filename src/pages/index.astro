@@ -1,0 +1,220 @@
+---
+import { getImage } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.jsx';
+import CommandPalette from '../components/CommandPalette.jsx';
+import HeroBento from '../components/HeroBento.astro';
+import FeaturedSystems from '../components/FeaturedSystems.jsx';
+import StackExplorer from '../components/StackExplorer.jsx';
+import ExperienceSection from '../components/ExperienceSection.astro';
+import ContactDeck from '../components/ContactDeck.astro';
+import { profile, featuredArchitectureMap } from '../data/profile.js';
+import {
+  formatImageLabel,
+  inferProjectDomain,
+  mapArchiveProject,
+  normalizeTechTag,
+  stripHtmlToText,
+} from '../utils/content.js';
+
+// Dynamically import all screenshots in content/featured/** via Vite
+const images = import.meta.glob<{ default: any }>(
+  '/content/featured/**/*.{png,jpg,jpeg,webp}',
+  { eager: true }
+);
+
+const imageMap = new Map();
+const folderImagesMap = new Map();
+
+for (const [key, value] of Object.entries(images)) {
+  const normalizedKey = key.replace(/\\/g, '/').toLowerCase();
+  const parts = normalizedKey.split('/');
+  const filename = parts[parts.length - 1];
+  const folderName = parts[parts.length - 2];
+  const folderAndFilename = `${folderName}/${filename}`;
+
+  imageMap.set(normalizedKey, value);
+  imageMap.set(folderAndFilename, value);
+  imageMap.set(filename, value);
+
+  if (!folderImagesMap.has(folderName)) {
+    folderImagesMap.set(folderName, []);
+  }
+  folderImagesMap.get(folderName).push({
+    filename,
+    key: folderAndFilename,
+    module: value,
+  });
+}
+
+// Keep auto-discovered folder images deterministically sorted
+for (const list of folderImagesMap.values()) {
+  list.sort((a, b) => a.filename.localeCompare(b.filename));
+}
+
+async function optimizeImageAsset(resolvedModule) {
+  if (!resolvedModule) return null;
+  const imgObj = resolvedModule.default;
+  if (typeof imgObj === 'object' && imgObj !== null) {
+    const thumbWidth = Math.min(900, imgObj.width || 900);
+    const fullWidth = Math.min(1800, imgObj.width || 1800);
+    const [thumbWebp, thumbAvif, fullWebp] = await Promise.all([
+      getImage({ src: imgObj, format: 'webp', width: thumbWidth, quality: 86 }),
+      getImage({ src: imgObj, format: 'avif', width: thumbWidth, quality: 72 }),
+      getImage({ src: imgObj, format: 'webp', width: fullWidth, quality: 92 }),
+    ]);
+    return {
+      src: thumbWebp.src,
+      thumbAvif: thumbAvif.src,
+      fullSrc: fullWebp.src,
+      width: Number(thumbWebp.attributes?.width) || thumbWidth,
+      height:
+        Number(thumbWebp.attributes?.height) ||
+        Math.round((thumbWidth * (imgObj.height || 450)) / (imgObj.width || 900)),
+    };
+  }
+  return typeof imgObj === 'string'
+    ? { src: imgObj, thumbAvif: '', fullSrc: imgObj, width: 900, height: 428 }
+    : null;
+}
+
+// Load Flagship Featured Systems from content/featured/**/*.md (ordered by frontmatter `date`)
+const featuredFiles = await Astro.glob('../../content/featured/**/*.md');
+
+const featuredProjects = (
+  await Promise.all(
+    featuredFiles
+      .filter((file) => file.frontmatter)
+      .map(async (file) => {
+        const fm = file.frontmatter;
+        const parts = file.file.replace(/\\/g, '/').split('/');
+        const folderName = parts[parts.length - 2].toLowerCase();
+        const tech = (fm.tech || []).map(normalizeTechTag);
+        const description = stripHtmlToText(file.compiledContent());
+        const meta = featuredArchitectureMap[fm.title] || {};
+        const defaultLabel = meta.windowTitle || fm.title;
+
+        // Build multi-screenshot gallery:
+        // 1) If frontmatter defines `gallery: [...]`, respect exact order & optional labels.
+        // 2) Otherwise start with `cover` and auto-discover any additional images in the same folder.
+        const galleryEntries: Array<{
+          src: string;
+          thumbAvif: string;
+          fullSrc: string;
+          width: number;
+          height: number;
+          label: string;
+          shortLabel: string;
+        }> = [];
+        const seenKeys = new Set<string>();
+
+        const pushSlide = async (rawPath, customLabel, shortTabLabel) => {
+          const cleanName = String(rawPath || '').replace(/^\.\//, '').toLowerCase();
+          if (!cleanName) return;
+          const lookupKey = `${folderName}/${cleanName}`;
+          if (seenKeys.has(lookupKey)) return;
+
+          const resolved = imageMap.get(lookupKey) || imageMap.get(cleanName);
+          const optimized = await optimizeImageAsset(resolved);
+          if (!optimized?.src) return;
+
+          const formatted = formatImageLabel(cleanName);
+          seenKeys.add(lookupKey);
+          galleryEntries.push({
+            ...optimized,
+            label: customLabel || formatted,
+            shortLabel: shortTabLabel || formatted,
+          });
+        };
+
+        if (Array.isArray(fm.gallery) && fm.gallery.length > 0) {
+          for (let i = 0; i < fm.gallery.length; i++) {
+            const entry = fm.gallery[i];
+            if (typeof entry === 'string') {
+              await pushSlide(
+                entry,
+                i === 0 ? defaultLabel : formatImageLabel(entry),
+                i === 0 ? meta.coverTabLabel || 'Overview' : formatImageLabel(entry)
+              );
+            } else if (entry && typeof entry === 'object' && entry.src) {
+              await pushSlide(
+                entry.src,
+                entry.label || (i === 0 ? defaultLabel : formatImageLabel(entry.src)),
+                entry.shortLabel || (i === 0 ? meta.coverTabLabel || 'Overview' : formatImageLabel(entry.src))
+              );
+            }
+          }
+        } else {
+          if (fm.cover) {
+            await pushSlide(fm.cover, defaultLabel, meta.coverTabLabel || 'Overview');
+          }
+          const folderAssets = folderImagesMap.get(folderName) || [];
+          for (const asset of folderAssets) {
+            if (!seenKeys.has(asset.key)) {
+              const optimized = await optimizeImageAsset(asset.module);
+              if (optimized?.src) {
+                const formatted = formatImageLabel(asset.filename);
+                seenKeys.add(asset.key);
+                galleryEntries.push({
+                  ...optimized,
+                  label: `${fm.title} — ${formatted}`,
+                  shortLabel: formatted,
+                });
+              }
+            }
+          }
+        }
+
+        const primaryCover = galleryEntries[0]?.src || '';
+
+        return {
+          order: parseInt(fm.date || '99', 10),
+          title: fm.title,
+          cover: primaryCover,
+          gallery: galleryEntries,
+          external: fm.external || '',
+          github: fm.github || '',
+          tech,
+          description,
+          code: meta.code || 'SYS',
+          domain: meta.domain || inferProjectDomain(fm.title, tech, description),
+          role: meta.role || 'Full-Stack Engineer',
+          windowTitle: defaultLabel,
+          redactionNote: meta.redactionNote || '',
+          metrics: meta.metrics || [],
+          architectureSteps: meta.architectureSteps || [],
+        };
+      })
+  )
+).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+
+// Load Additional Projects from content/projects/**/*.md
+const projectFiles = await Astro.glob('../../content/projects/**/*.md');
+const archiveProjects = projectFiles
+  .filter((file) => file.frontmatter && file.frontmatter.showInProjects !== false)
+  .map(mapArchiveProject)
+  .sort((a, b) => a.order - b.order);
+---
+
+<Layout canonicalPath="/" featuredProjects={featuredProjects}>
+  <Navbar client:load currentPath="/" />
+  <CommandPalette
+    client:idle
+    featured={featuredProjects}
+    archive={archiveProjects}
+    email={profile.email}
+  />
+
+  <main id="main-content" tabindex="-1">
+    <HeroBento />
+    <FeaturedSystems client:visible projects={featuredProjects} />
+    <StackExplorer
+      client:visible
+      skillGroups={profile.skillGroups}
+      featuredProjects={featuredProjects}
+      projects={archiveProjects}
+    />
+    <ExperienceSection />
+    <ContactDeck />
+  </main>
+</Layout>

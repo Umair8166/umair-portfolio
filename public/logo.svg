@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Umair Younas Monogram">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#09090B" stroke="#F59E0B" stroke-width="2.5"/>
+  <rect x="8" y="8" width="48" height="48" rx="9" stroke="#27272A" stroke-width="1"/>
+  <path d="M18 20V34C18 40.6274 23.3726 46 30 46H32C38.6274 46 44 40.6274 44 34V20" stroke="#FAFAFA" stroke-width="4.5" stroke-linecap="square"/>
+  <circle cx="47" cy="45" r="3.5" fill="#10B981"/>
+</svg>

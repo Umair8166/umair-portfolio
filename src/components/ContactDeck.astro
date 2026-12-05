@@ -1,0 +1,178 @@
+---
+import { Image } from 'astro:assets';
+import { profile } from '../data/profile.js';
+import profilePhoto from '../assets/profile.png';
+import CopyEmailButton from './CopyEmailButton.jsx';
+---
+
+<section id="contact" aria-labelledby="contact-heading" class="border-t border-border-subtle pt-12 pb-10 sm:pt-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Contact Deck -->
+    <div class="bento-tile overflow-hidden rounded-2xl p-6 sm:p-10">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-ink-dim">
+            04 · Contact
+          </p>
+          <h2 id="contact-heading" class="mt-1.5 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            Ready to architect your next production system?
+          </h2>
+          <p class="mt-3 max-w-xl text-sm leading-relaxed text-ink-muted">
+            Open to full-stack engineering roles, CRM/ERP integrations, and product consulting. Reach out directly for a prompt response.
+          </p>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href={`mailto:${profile.email}`}
+              class="inline-flex items-center gap-2 rounded-lg bg-amberAccent px-5 py-2.5 text-xs font-semibold text-[var(--accent-amber-on)] transition-colors hover:brightness-110"
+            >
+              <span>Send Email</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <CopyEmailButton client:idle email={profile.email} />
+          </div>
+        </div>
+
+        <!-- Direct Channels Card -->
+        <div class="rounded-xl border border-border-subtle bg-elevated p-4 font-mono text-xs sm:p-5 lg:col-span-5">
+          <div class="mb-4 flex items-center gap-3 border-b border-border-subtle pb-4 sm:gap-4">
+            <div class="shrink-0 overflow-hidden rounded-xl border border-border-strong bg-surface">
+              <Image
+                src={profilePhoto}
+                alt="Umair Younas — Full-Stack Software Engineer"
+                width={160}
+                height={160}
+                format="webp"
+                quality={90}
+                loading="lazy"
+                decoding="async"
+                class="h-14 w-14 object-cover object-[50%_18%] sm:h-[72px] sm:w-[72px]"
+              />
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="truncate font-display text-base font-bold text-ink">{profile.name}</div>
+              <div class="mt-0.5 truncate text-[11px] text-ink-dim">{profile.location}</div>
+              <div class="mt-2">
+                <span class="inline-flex max-w-full items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--accent-emerald-border)] bg-[var(--accent-emerald-soft)] px-2 py-0.5 font-mono text-[10px] font-medium text-emeraldAccent sm:px-2.5 sm:text-[11px]">
+                  <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emeraldAccent" aria-hidden="true" />
+                  <span>Available for new roles</span>
+                </span>
+              </div>
+            </div>
+          </div>
+          <dl class="space-y-3">
+            <div class="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+              <dt class="text-[11px] text-ink-dim">EMAIL</dt>
+              <dd class="min-w-0">
+                <a
+                  href={`mailto:${profile.email}`}
+                  class="break-all text-ink underline decoration-border-subtle underline-offset-4 transition-colors hover:decoration-ink"
+                >
+                  {profile.email}
+                </a>
+              </dd>
+            </div>
+            <div class="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+              <dt class="text-[11px] text-ink-dim">PHONE</dt>
+              <dd>
+                <a
+                  href={`tel:${profile.phone.replace(/\s+/g, '')}`}
+                  class="text-ink underline decoration-border-subtle underline-offset-4 transition-colors hover:decoration-ink"
+                >
+                  {profile.phone}
+                </a>
+              </dd>
+            </div>
+            {
+              profile.socials.map((s) => (
+                <div class="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+                  <dt class="text-[11px] uppercase text-ink-dim">{s.name}</dt>
+                  <dd class="min-w-0">
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="whitespace-nowrap text-ink underline decoration-border-subtle underline-offset-4 transition-colors hover:decoration-ink"
+                    >
+                      {s.handle} ↗
+                    </a>
+                  </dd>
+                </div>
+              ))
+            }
+            <div class="flex items-center justify-between gap-3 border-t border-border-subtle pt-3">
+              <dt class="text-[11px] text-ink-dim">RESUME</dt>
+              <dd class="resume-link-wrap inline-flex shrink-0 items-center gap-1.5">
+                <a
+                  data-resume-link="true"
+                  href={profile.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 font-semibold text-ink underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-ink"
+                >
+                  <svg
+                    class="h-3.5 w-3.5 shrink-0 text-ink-muted"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                    <path d="M12 18v-6" />
+                    <path d="m9 15 3 3 3-3" />
+                  </svg>
+                  <span>Download PDF</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clean Footer -->
+    <footer class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-6 font-mono text-xs text-ink-dim">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span class="text-ink-muted">© {new Date().getFullYear()} {profile.name}</span>
+        <span aria-hidden="true" class="hidden sm:inline">·</span>
+        <span>Built with Astro, React &amp; Tailwind CSS</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="/archive" class="transition-colors hover:text-ink">Archive</a>
+        <a href="/llms.txt" class="transition-colors hover:text-ink">llms.txt</a>
+        <span class="resume-link-wrap inline-flex shrink-0 items-center gap-1.5">
+          <a
+            data-resume-link="true"
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 transition-colors hover:text-ink"
+          >
+            <svg
+              class="h-3.5 w-3.5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+              <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+              <path d="M12 18v-6" />
+              <path d="m9 15 3 3 3-3" />
+            </svg>
+            <span>Resume</span>
+          </a>
+        </span>
+      </div>
+    </footer>
+  </div>
+</section>
+

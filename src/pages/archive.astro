@@ -1,0 +1,65 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.jsx';
+import CommandPalette from '../components/CommandPalette.jsx';
+import ArchiveLedger from '../components/ArchiveLedger.jsx';
+import ContactDeck from '../components/ContactDeck.astro';
+import { profile, featuredArchitectureMap } from '../data/profile.js';
+import {
+  inferProjectDomain,
+  mapArchiveProject,
+  normalizeTechTag,
+  stripHtmlToText,
+} from '../utils/content.js';
+
+const featuredFiles = await Astro.glob('../../content/featured/**/*.md');
+const featuredList = featuredFiles
+  .filter((file) => file.frontmatter)
+  .map((file) => {
+    const fm = file.frontmatter;
+    const tech = (fm.tech || []).map(normalizeTechTag);
+    const description = stripHtmlToText(file.compiledContent());
+    const meta = featuredArchitectureMap[fm.title] || {};
+    return {
+      order: parseInt(fm.date || '99', 10),
+      title: fm.title,
+      year: 'Flagship',
+      sortDate: new Date('2026-09-01').getTime(),
+      company: 'Smart Techlodge',
+      external: fm.external || '',
+      android: '',
+      tech,
+      description,
+      domain: meta.domain || inferProjectDomain(fm.title, tech, description),
+      isFeatured: true,
+    };
+  })
+  .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+
+const projectFiles = await Astro.glob('../../content/projects/**/*.md');
+const archiveList = projectFiles
+  .filter((file) => file.frontmatter)
+  .map(mapArchiveProject)
+  .sort((a, b) => b.sortDate - a.sortDate);
+
+const allProjects = [...featuredList, ...archiveList];
+---
+
+<Layout
+  title="Engineering Archive"
+  description="Complete searchable index of 17 full-stack, offline-first POS, enterprise CRM/ERP, mobile, and Python automation systems engineered by Umair Younas."
+  canonicalPath="/archive"
+>
+  <Navbar client:load currentPath="/archive" />
+  <CommandPalette
+    client:idle
+    featured={featuredList}
+    archive={archiveList}
+    email={profile.email}
+  />
+
+  <main id="main-content" tabindex="-1">
+    <ArchiveLedger client:load projects={allProjects} />
+    <ContactDeck />
+  </main>
+</Layout>
