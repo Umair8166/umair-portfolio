@@ -11,9 +11,9 @@ tech:
   - PostgreSQL
   - TypeScript
   - LLM APIs
-  - AWS EC2
+  - Linux Servers
   - Apache
   - PM2
 ---
 
-Live **PostgreSQL** AI content platform using **LLM APIs**. Stabilized AI-generated code, optimized **10+ components**, and ended recurring **AWS EC2** 503 outages via global error handling, **Apache** proxy, and **PM2** builds.
+Migrated a **Replit** AI platform to self-hosted **Linux** staging and production servers to cut client platform costs. Fixed AI model fetching, resolved scheduler and unhandled promise 503 crashes, and replaced dev-script PM2 execution with proper `dist/` production builds.

@@ -8,7 +8,8 @@ android: 'https://play.google.com/store/apps/details?id=com.prosuitemobile'
 tech:
   - React Native
   - TypeScript
-  - Redux
+  - JavaScript
+  - Context API
   - SuiteCRM
 company: 'Smart Techlodge'
 showInProjects: true

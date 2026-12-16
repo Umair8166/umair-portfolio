@@ -12,4 +12,4 @@ tech:
   - REST API
 ---
 
-Offline-first desktop POS and invoicing system built with **Electron.js**, **React.js**, and local **SQLite**. Engineered a two-way **ERPNext** REST sync bridge with conflict resolution to keep retail checkout running when networks drop.
+Offline-first desktop POS and invoicing system built with **Electron.js**, **React.js**, and local **SQLite**, featuring **barcode scanning**, **receipt printing**, **stock receipt/issue/reconciliation**, **split payments**, **customer credit/debit ledgers**, **profit & sales reports**, and two-way **ERPNext** sync.

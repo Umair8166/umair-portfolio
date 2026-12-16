@@ -4,9 +4,9 @@ export const profile = {
   role: 'Full-Stack Software Engineer',
   headline: 'Building resilient systems & enterprise integrations.',
   tagline:
-    'Full-Stack Software Engineer with nearly 4 years shipping production web, desktop, and mobile apps. Focused on offline-first systems, enterprise CRM/ERP integrations, LLM workflows, and Linux/AWS ops.',
+    'Full-Stack Software Engineer with nearly 4 years shipping production web, desktop, and mobile apps. Focused on offline-first systems, enterprise CRM/ERP integrations, LLM workflows, and Linux server ops.',
   bio:
-    'Full-Stack Software Engineer in Lahore, Pakistan with nearly 4 years of experience building scalable React.js, Next.js, Node.js, Express.js, TypeScript, PostgreSQL, and MongoDB applications. Software Engineer at Smart Techlodge who previously led 5 interns (+20% sprint efficiency) while shipping Socket.io SaaS apps, offline-first Electron POS systems, SuiteCRM/SugarCRM integrations (SAP, ERPNext, Stripe, ADT, Google APIs), LLM workflow stabilization (OpenAI, Claude, Gemini), and Linux/AWS EC2 deployments.',
+    'Full-Stack Software Engineer in Lahore, Pakistan with nearly 4 years of experience building scalable React.js, Next.js, Node.js, Express.js, TypeScript, PostgreSQL, and MongoDB applications. Software Engineer at Smart Techlodge who previously led 5 interns (+20% sprint efficiency) while shipping Socket.io SaaS apps, offline-first Electron POS systems, SuiteCRM/SugarCRM integrations (SAP, ERPNext, Stripe, ADT, Google APIs), LLM workflow stabilization (OpenAI, Claude, Gemini), and Linux server deployments.',
   location: 'Lahore, Pakistan',
   timezone: 'Asia/Karachi',
   timezoneLabel: 'PKT · UTC+5',
@@ -18,7 +18,7 @@ export const profile = {
   twitterUsername: '@Umair8166',
   seoTitle: 'Umair Younas — Full-Stack Software Engineer (React, Next.js, Node.js, TypeScript)',
   seoDescription:
-    'Portfolio of Umair Younas, Full-Stack Software Engineer in Lahore, Pakistan (nearly 4 years). React, Next.js, Node.js, TypeScript, PostgreSQL, MongoDB, offline-first Electron POS, SAP/ERPNext/SuiteCRM integrations, LLM APIs (OpenAI, Claude, Gemini), and Linux/AWS EC2 ops.',
+    'Portfolio of Umair Younas, Full-Stack Software Engineer in Lahore, Pakistan (nearly 4 years). React, Next.js, Node.js, TypeScript, PostgreSQL, MongoDB, offline-first Electron POS, SAP/ERPNext/SuiteCRM integrations, LLM APIs (OpenAI, Claude, Gemini), and Linux server ops.',
   keywords: [
     'Umair Younas',
     'Full-Stack Software Engineer',
@@ -48,7 +48,7 @@ export const profile = {
     'Gemini API',
     'RBAC',
     'OAuth 2.0',
-    'AWS EC2',
+    'Linux Servers',
     'Apache Reverse Proxy',
     'PM2',
   ],
@@ -89,8 +89,8 @@ export const profile = {
       code: 'Capability 03',
       title: 'AI Workflows & Prod Ops',
       description:
-        'LLM API integration, Python automation pipelines, concurrency fixes, and stable Linux/AWS EC2 deployments.',
-      tags: ['LLM APIs', 'Python', 'AWS EC2'],
+        'LLM API integration, Python automation pipelines, concurrency fixes, and stable Linux server deployments.',
+      tags: ['LLM APIs', 'Python', 'Linux Servers'],
     },
   ],
   education: {
@@ -126,12 +126,12 @@ export const profile = {
         {
           category: 'Stability',
           lead: 'Ended recurring 503 outages',
-          text: 'Ended recurring 503 outages on Linux/AWS EC2 by fixing unhandled promise rejections, corrupted dependencies, Apache reverse proxy config, and PM2 builds.',
+          text: 'Ended recurring 503 outages on Linux servers by fixing unhandled promise rejections, corrupted dependencies, Apache reverse proxy config, and PM2 builds.',
         },
         {
           category: 'Security & Real-Time',
           lead: 'Secured REST APIs across 6 RBAC roles',
-          text: 'Secured REST APIs across 6 RBAC roles with JWT and OAuth 2.0, alongside Socket.io collaboration (50+ concurrent users) and live Google Calendar sync.',
+          text: 'Secured REST APIs across 6 RBAC roles with JWT and OAuth 2.0, alongside Socket.io real-time team collaboration and live Google Calendar sync.',
         },
         {
           category: 'AI Services & Automation',
@@ -156,7 +156,7 @@ export const profile = {
         'React Native',
         'Python',
         'SuiteCRM',
-        'AWS EC2',
+        'Linux Servers',
         'Apache',
         'PM2',
       ],
@@ -233,7 +233,6 @@ export const profile = {
         'SQLite',
         'Supabase',
         'Linux Servers',
-        'AWS EC2',
         'Apache',
         'PM2',
         'Docker',
@@ -256,12 +255,12 @@ export const featuredArchitectureMap = {
     windowTitle: 'joley.ai — Agency Operations Dashboard',
     coverTabLabel: 'Dashboard',
     redactionNote: 'Client data redacted',
-    metrics: ['10+ Components Optimized', 'AI Code Stabilized', '503 Outages Resolved'],
+    metrics: ['Replit-to-Linux Migration', 'AI Model & Scheduler Fixes', '503 Outages Resolved'],
     architectureSteps: [
-      { step: '01', label: 'Client UI', detail: 'React.js + TypeScript workspace (10+ components optimized)' },
-      { step: '02', label: 'API Stability', detail: 'Node.js / Express global error handling & AI code stabilization' },
-      { step: '03', label: 'AI & Data', detail: 'LLM API workflows backed by live PostgreSQL' },
-      { step: '04', label: 'Prod Ops', detail: 'AWS EC2 with Apache reverse proxy & PM2 production build' },
+      { step: '01', label: 'Migration', detail: 'Migrated off Replit to self-hosted Linux staging & prod to cut costs' },
+      { step: '02', label: 'AI & Bugs', detail: 'Fixed AI model fetching, scheduler & production code errors' },
+      { step: '03', label: 'API & Data', detail: 'Node.js / Express & PostgreSQL with global error handling' },
+      { step: '04', label: 'Prod Ops', detail: 'Linux server (Apache reverse proxy & PM2 dist/ production build)' },
     ],
   },
   SmartPOS: {
@@ -270,12 +269,12 @@ export const featuredArchitectureMap = {
     role: 'Lead Architect',
     windowTitle: 'SmartPOS — Store Command Center',
     coverTabLabel: 'Command Center',
-    metrics: ['Near-Zero Downtime', 'Bidirectional ERPNext Sync', 'Conflict Resolution'],
+    metrics: ['Offline SQLite + ERPNext Sync', 'Stock & Split Payments', 'Profit & Sales Reports'],
     architectureSteps: [
-      { step: '01', label: 'Desktop App', detail: 'Electron.js + React.js retail checkout & invoicing UI' },
-      { step: '02', label: 'Local Store', detail: 'Embedded SQLite for uninterrupted offline billing' },
-      { step: '03', label: 'Sync Bridge', detail: 'Two-way REST sync queue with conflict resolution' },
-      { step: '04', label: 'Cloud ERP', detail: 'ERPNext inventory, customers & financial ledger sync' },
+      { step: '01', label: 'Desktop POS', detail: 'Electron.js + React.js with barcode scanning & receipt printing' },
+      { step: '02', label: 'Retail Ops', detail: 'Stock receipt/issue/reconciliation, split payments & credit/debit ledgers' },
+      { step: '03', label: 'Local & Sync', detail: 'Embedded SQLite + two-way ERPNext REST sync with conflict resolution' },
+      { step: '04', label: 'Reporting', detail: 'POS/sales invoices, payment records, and profit & sales reports' },
     ],
   },
   CaseFirst: {
@@ -284,12 +283,12 @@ export const featuredArchitectureMap = {
     role: 'Full-Stack Engineer',
     windowTitle: 'casefirst.com — Legal Calendar & Practice Hub',
     coverTabLabel: 'Calendar Hub',
-    metrics: ['Google Calendar Sync', 'Email Server Integration', 'AI Scheduler Stabilized'],
+    metrics: ['Lovable Codebase Audit', 'Google Calendar & Email Sync', 'AI Bug Fixes'],
     architectureSteps: [
-      { step: '01', label: 'Firm Portal', detail: 'React.js legal portal for cases, events & client comms' },
-      { step: '02', label: 'Backend API', detail: 'Node.js / Express APIs with key bottlenecks resolved' },
-      { step: '03', label: 'Calendar & Email', detail: 'Live two-way Google Calendar sync & email server integration' },
-      { step: '04', label: 'Data & AI', detail: 'Supabase (PostgreSQL) & stabilized AI scheduling engine' },
+      { step: '01', label: 'Code Audit', detail: 'Reviewed & debugged AI-generated Lovable codebase end-to-end' },
+      { step: '02', label: 'Calendar Sync', detail: 'Live two-way Google Calendar API integration' },
+      { step: '03', label: 'Email & API', detail: 'Email server integration & Node.js / Express bug fixes' },
+      { step: '04', label: 'Data Layer', detail: 'Supabase (PostgreSQL) & stabilized scheduling workflows' },
     ],
   },
   SmartForge: {
@@ -298,12 +297,12 @@ export const featuredArchitectureMap = {
     role: 'Lead Engineer',
     windowTitle: 'smartforge.securitypro.group — Performance Insights',
     coverTabLabel: 'Performance',
-    metrics: ['50+ Concurrent Users', '6-Role RBAC Matrix', 'Jira-Alternative SaaS'],
+    metrics: ['Daily Team Operations', '6-Role RBAC Matrix', 'Slack + Jira Alternative'],
     architectureSteps: [
-      { step: '01', label: 'Workspace UI', detail: 'React.js + TypeScript task boards, chat & analytics' },
-      { step: '02', label: 'Real-Time', detail: 'Socket.io WebSocket rooms for live sync & messaging' },
+      { step: '01', label: 'Workspace UI', detail: 'React.js + TypeScript task boards, chat & team analytics' },
+      { step: '02', label: 'Real-Time', detail: 'Socket.io WebSocket rooms for live task sync & messaging' },
       { step: '03', label: 'Access Control', detail: 'Node.js / Express JWT & 6-role RBAC middleware' },
-      { step: '04', label: 'Data Layer', detail: 'MongoDB schemas scaling 50+ concurrent users' },
+      { step: '04', label: 'Data Layer', detail: 'MongoDB schemas built for engineering team daily operations' },
     ],
   },
 };

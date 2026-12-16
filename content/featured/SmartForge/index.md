@@ -13,4 +13,4 @@ tech:
   - TypeScript
 ---
 
-Real-time **Jira-style** task management SaaS serving **50+ concurrent users**. Designed scalable **MongoDB** schemas, **6-role RBAC** permissions, and live workspace collaboration and messaging with **Socket.io**.
+Real-time **Slack + Jira-style** task management and team communication SaaS originated and led for daily engineering operations. Designed **MongoDB** schemas, **6-role RBAC** permissions, and live workspace collaboration with **Socket.io**.

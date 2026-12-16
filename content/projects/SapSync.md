@@ -13,4 +13,4 @@ company: 'Smart Techlodge'
 showInProjects: true
 ---
 
-Built a **Node.js** **SuiteCRM**-to-**SAP** bridge syncing invoices, credit notes, and currencies as custom XML with centralized **MongoDB** logging.
+Built a **Node.js** scheduler polling unsynced **SuiteCRM** modules to generate custom **SAP XML** (invoices, credit notes, currencies), using **MongoDB** as a crash-safe intermediate store and audit log before writing sync results back to **SuiteCRM**.

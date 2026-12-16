@@ -12,4 +12,4 @@ tech:
   - Google Calendar API
 ---
 
-Legal practice management platform automating firm scheduling and client workflows. Built live two-way **Google Calendar API** sync and email server integration, resolved **Node.js** and **Supabase (PostgreSQL)** bottlenecks, and stabilized **AI-driven scheduling** for production.
+Legal practice management platform originally built in **Lovable**. Audited and debugged the AI-generated codebase end-to-end, built live two-way **Google Calendar API** and **email server** integrations, and resolved backend bottlenecks on **Node.js** and **Supabase (PostgreSQL)**.
